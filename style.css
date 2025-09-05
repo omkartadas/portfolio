@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap');
+/* Geist Mono: host via Vercel or local, fallback to Fira Code */
+:root {
+  --bg: #121212;           /* soft dark grey background */
+  --text: #ffffff;         /* white text */
+  --accent: #e0e0e0;       /* subtle light grey for accents */
+  --card-bg: rgba(20, 20, 20, 0.6);
+  --header-bg: rgba(18, 18, 18, 0.6);
+  --lightbox-bg: rgba(0, 0, 0, 0.85);
+}
+
+/* Base */
+body {
+  margin: 0;
+  font-family: 'Geist Mono', 'Fira Code', monospace;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Typography */
+h1, h2, h3, p, a, span {
+  font-weight: 300;
+  transition: color 0.5s ease;
+}
+h1 { font-weight: 500; font-size: 2.6rem; }
+h2 { font-weight: 500; font-size: 1.8rem; color: var(--accent); }
+h3 { font-weight: 400; font-size: 1.2rem; }
+h1, h2, h3 { margin-bottom: 20px; }
+
+/* Header */
+header {
+  position: fixed;
+  top: 0; width: 100%;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  padding: 15px 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+nav ul {
+  display: flex; justify-content: center; gap: 30px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+nav a {
+  position: relative;
+  font-weight: 500;
+  color: var(--text);
+  padding: 4px 0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* Sections */
+section {
+  padding: 120px 10%;
+}
+.hero {
+  height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+}
+
+/* Links (socials, external, etc.) */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:visited { color: var(--accent); }
+a:hover { color: var(--accent); }
+
+/* Social links with icon placeholders */
+.links a {
+  margin: 0 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.links a::before {
+  content: "⬤"; /* placeholder icon — replace with SVG later */
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+.links a:hover { text-decoration: underline; }
+
+/* Grid & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.card:hover { transform: translateY(-6px); }
+.thumb {
+  width: 100%; height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+/* Skills */
+.skills span {
+  display: inline-block;
+  margin: 5px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.skills span:hover {
+  background: var(--accent);
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 10%;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: var(--lightbox-bg);
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+.lightbox img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.lightbox .close {
+  position: absolute;
+  top: 20px; right: 30px;
+  font-size: 40px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Experience thumbnails with video */
+.thumb-wrapper {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.thumb-wrapper img,
+.thumb-wrapper video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: opacity 0.4s ease;
+}
+.thumb-wrapper video {
+  opacity: 0;
+  pointer-events: none;
+}
+.experience-card:hover .thumb-wrapper img { opacity: 0; }
+.experience-card:hover .thumb-wrapper video { opacity: 1; }
+
+/* Grayscale hover effect for non-experience cards */
+.card:not(.experience-card) img {
+  transition: filter 0.4s ease;
+  filter: grayscale(0);
+}
+.card:not(.experience-card):hover img {
+  filter: grayscale(100%);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  section {
+    padding: 80px 6%;
+  }
+
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.1rem; }
+
+  nav ul {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 10px 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 0 5%;
+    text-align: center;
+  }
+
+  /* Typography */
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1rem; }
+
+  /* Grid */
+  .grid {
+    grid-template-columns: 1fr;  /* single column */
+    gap: 20px;
+  }
+
+  /* Links */
+  .links a {
+    margin: 8px 10px;
+    font-size: 0.95rem;
+  }
+  .links a::before {
+    font-size: 0.7rem;
+  }
+
+  /* Footer */
+  footer {
+    font-size: 0.8rem;
+    padding: 25px 5%;
+  }
+}
+
+/* Optional Hamburger Nav (basic, can be refined with JS) */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    background: var(--header-bg);
+    padding: 15px;
+    border-radius: 8px;
+  }
+}
+
+/* Hamburger button */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile nav hidden by default */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav ul {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: none;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+}
+
